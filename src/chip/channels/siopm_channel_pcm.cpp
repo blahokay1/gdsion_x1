@@ -348,7 +348,7 @@ void SiOPMChannelPCM::_process_operator_mono(int p_length, bool p_mix) {
 			}
 
 			int log_idx = ope0->get_wave_value(t);
-			log_idx += ope0->get_eg_output() + (_amplitude_modulation_output_level >> ope0->get_amplitude_modulation_shift());
+			log_idx += ope0->get_eg_output() + (_amplitude_modulation_output_level >> ope0->get_amplitude_modulation_shift_raw());
 			output = _table->log_table[log_idx];
 		}
 
@@ -428,7 +428,7 @@ void SiOPMChannelPCM::_process_operator_stereo(int p_length, bool p_mix) {
 			{
 				t <<= 1;
 				int log_idx = ope0->get_wave_value(t);
-				log_idx += ope0->get_eg_output() + (_amplitude_modulation_output_level >> ope0->get_amplitude_modulation_shift());
+				log_idx += ope0->get_eg_output() + (_amplitude_modulation_output_level >> ope0->get_amplitude_modulation_shift_raw());
 				output_left = _table->log_table[log_idx];
 			}
 
@@ -436,7 +436,7 @@ void SiOPMChannelPCM::_process_operator_stereo(int p_length, bool p_mix) {
 			{
 				t++;
 				int log_idx = ope0->get_wave_value(t);
-				log_idx += ope0->get_eg_output() + (_amplitude_modulation_output_level >> ope0->get_amplitude_modulation_shift());
+				log_idx += ope0->get_eg_output() + (_amplitude_modulation_output_level >> ope0->get_amplitude_modulation_shift_raw());
 				output_right = _table->log_table[log_idx];
 			}
 		}

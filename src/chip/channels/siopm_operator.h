@@ -215,7 +215,11 @@ public:
 	bool is_amplitude_modulation_enabled() const;
 	void set_amplitude_modulation_enabled(bool p_enabled);
 
+	// Public AMS value [0-3] (0 = disabled), as exposed by SiOPMOperatorParams.
 	int get_amplitude_modulation_shift() const;
+	// Internal AM shift used by the LFO process loops (16 when AMS=0, else 3-AMS),
+	// matching the original AS3 SiOPMOperator._ams field.
+	int get_amplitude_modulation_shift_raw() const { return _amplitude_modulation_shift; }
 	void set_amplitude_modulation_shift(int p_value);
 
 	int get_key_code() const { return _key_code; }
