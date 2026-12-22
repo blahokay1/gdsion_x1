@@ -594,12 +594,12 @@ String SiOPMChannelPCM::_to_string() const {
 
 void SiOPMChannelPCM::_bind_methods() {
 	// To be used as callables.
-	ClassDB::bind_method(D_METHOD("_no_process", "length"), &SiOPMChannelPCM::_no_process);
+	ClassDB::bind_method(D_METHOD("_no_process_pcm", "length"), &SiOPMChannelPCM::_no_process);
 }
 
 SiOPMChannelPCM::SiOPMChannelPCM(SiOPMSoundChip *p_chip) : SiOPMChannelBase(p_chip) {
 	_operator = memnew(SiOPMOperator(p_chip));
-	_process_function = Callable(this, "_no_process");
+	_process_function = Callable(this, "_no_process_pcm");
 
 	initialize(nullptr, 0);
 }
