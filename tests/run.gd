@@ -45,6 +45,10 @@ func _init():
 
 	var run_files := fs.get_files()
 	for file_name in run_files:
+		# Godot 4.4+ keeps a .uid file beside every script; those are not test cases.
+		if file_name.get_extension() != "gd":
+			continue
+
 		var script_base := file_name.get_basename()
 		if not selected_scripts.is_empty() && not selected_scripts.has(script_base):
 			continue

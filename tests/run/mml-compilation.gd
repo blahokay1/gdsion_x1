@@ -127,7 +127,7 @@ func _load_tune_output(file_name: String) -> String:
 		return ""
 
 	file.seek(0)
-	return file.get_as_text(true)
+	return file.get_as_text().replace("\r", "")
 
 
 class TuneItem:
