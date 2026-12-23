@@ -101,6 +101,7 @@ class MMLParser {
 	MMLEvent *_add_mml_event(int p_event_id, int p_data = 0, int p_length = 0, bool p_note_option = false);
 	void _reset_state();
 	void _reset_state_track();
+	void _note_skipped_text(int p_from, int p_to, PackedStringArray &r_skipped) const;
 
 	int _parse_length(const Ref<RegExMatch> &p_res);
 	int _parse_param(const Ref<RegExMatch> &p_res, int p_default = INT32_MIN);

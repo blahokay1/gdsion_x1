@@ -385,8 +385,13 @@ MMLEvent *MMLParser::parse(int p_interrupt) {
 	// Start parsing.
 
 	TypedArray<RegExMatch> matches = _mml_regex->search_all(_mml_string, _mml_regex_last_index);
+	// The search steps over whatever it cannot match, so the gaps are what gets ignored.
+	PackedStringArray skipped;
+	int matched_to = _mml_regex_last_index;
 	for (int i = 0; i < matches.size(); i++) {
 		Ref<RegExMatch> res = matches[i];
+		_note_skipped_text(matched_to, res->get_start(), skipped);
+		matched_to = res->get_end();
 		const String match_string = res->get_string(0);
 		_mml_regex_last_index = res->get_end() + 1;
 
@@ -556,6 +561,11 @@ MMLEvent *MMLParser::parse(int p_interrupt) {
 
 	// Done parsing.
 
+	_note_skipped_text(matched_to, _mml_string.length(), skipped);
+	if (!skipped.is_empty()) {
+		WARN_PRINT(vformat("MMLParser: Ignored unrecognized text: '%s'.", String("', '").join(skipped)));
+	}
+
 	ERR_FAIL_COND_V_MSG(_repeat_stack.size() != 0, nullptr, "MMLParser: Too many items in the repeat stack for command '['.");
 
 	if (_last_event->get_id() != MMLEvent::SEQUENCE_HEAD) {
@@ -568,6 +578,17 @@ MMLEvent *MMLParser::parse(int p_interrupt) {
 	_terminator->set_next(nullptr);
 
 	return head_event;
+}
+
+void MMLParser::_note_skipped_text(int p_from, int p_to, PackedStringArray &r_skipped) const {
+	if (p_to <= p_from) {
+		return;
+	}
+	String text = _mml_string.substr(p_from, p_to - p_from).strip_edges();
+	// A handful is enough to find the problem.
+	if (!text.is_empty() && r_skipped.size() < 8 && !r_skipped.has(text)) {
+		r_skipped.push_back(text);
+	}
 }
 
 double MMLParser::get_parse_progress() {
