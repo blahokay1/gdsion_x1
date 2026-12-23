@@ -1494,9 +1494,10 @@ String TranslatorUtil::get_voice_setting_as_mml(const Ref<SiMMLVoice> &p_voice) 
 		mml += vformat("@q%d,%d", p_voice->default_gate_ticks, p_voice->default_key_on_delay_ticks);
 	}
 
-	if (p_voice->release_sweep > 0) {
-		// First argument, release rate, is not implemented.
-		mml += "s," + itos(p_voice->release_sweep);
+	if (p_voice->release_sweep != 0) {
+		// The MML "s" command takes the sweep second, parse_voice_setting() takes it third.
+		// The release rate, first, stays empty so that playing this leaves it alone.
+		mml += vformat("s,%d,%d", p_voice->release_sweep, p_voice->release_sweep);
 	}
 
 	if (params->operator_params.get(0)->envelope_reset_on_attack) {
