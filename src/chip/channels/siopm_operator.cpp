@@ -6,7 +6,6 @@
 
 #include "siopm_operator.h"
 
-#include <godot_cpp/classes/random_number_generator.hpp>
 #include "chip/siopm_operator_params.h"
 #include "chip/siopm_ref_table.h"
 #include "chip/siopm_sound_chip.h"
@@ -541,14 +540,13 @@ void SiOPMOperator::set_pcm_data(const Ref<SiOPMWavePCMData> &p_pcm_data) {
 	}
 }
 
+std::mt19937 SiOPMOperator::_phase_generator;
+
 void SiOPMOperator::note_on() {
 	if (_key_on_phase >= 0) {
 		_phase = _key_on_phase;
 	} else if (_key_on_phase == -1) {
-		Ref<RandomNumberGenerator> rng;
-		rng.instantiate();
-
-		_phase = int(rng->randi_range(0, SiOPMRefTable::PHASE_MAX));
+		_phase = int(_phase_generator() % (SiOPMRefTable::PHASE_MAX + 1u));
 	}
 
 	_eg_ssgec_state = -1;

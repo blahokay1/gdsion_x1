@@ -14,6 +14,7 @@
 #include "sion_enums.h"
 #include "sion_voice.h"
 #include "chip/channels/siopm_channel_base.h"
+#include "chip/channels/siopm_operator.h"
 #include "chip/siopm_channel_params.h"
 #include "chip/siopm_ref_table.h"
 #include "chip/siopm_sound_chip.h"
@@ -899,6 +900,8 @@ void SiONDriver::_clear_processing() {
 }
 
 void SiONDriver::_prepare_process(const Variant &p_data, bool p_reset_effector) {
+	SiOPMOperator::reset_random_phase();
+
 	Variant::Type data_type = p_data.get_type();
 	switch (data_type) {
 		case Variant::NIL: {

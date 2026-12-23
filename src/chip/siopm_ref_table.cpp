@@ -7,7 +7,7 @@
 #include "chip/siopm_ref_table.h"
 
 #include <godot_cpp/core/memory.hpp>
-#include <godot_cpp/classes/random_number_generator.hpp>
+#include <random>
 #include "sequencer/simml_voice.h"
 
 using namespace godot;
@@ -1223,10 +1223,10 @@ void SiOPMRefTable::_create_lfo_tables() {
 		}
 
 		// Noise wave.
-		Ref<RandomNumberGenerator> rng;
-		rng.instantiate();
+		// Seeded the same way every time, so that a song sounds the same in every run.
+		std::mt19937 generator;
 		for (int i = 0; i < LFO_TABLE_SIZE; i++) {
-			int value = rng->randi_range(0, 255);
+			int value = generator() & 0xFF;
 			lfo_wave_tables[LFO_WAVE_NOISE][i] = value;
 			lfo_wave_tables[LFO_WAVE_NOISE + 4][i] = 255 - value;
 		}

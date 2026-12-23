@@ -17,6 +17,8 @@ using namespace godot;
 class SiOPMOperatorParams;
 class SiOPMRefTable;
 class SiOPMSoundChip;
+#include <random>
+
 class SiOPMWavePCMData;
 class SiOPMWaveTable;
 
@@ -43,6 +45,9 @@ public:
 
 private:
 	static const int _eg_next_state_table[2][EG_MAX];
+
+	// Source of the random starting phase (PH -1).
+	static std::mt19937 _phase_generator;
 
 	SiOPMRefTable *_table = nullptr;
 	SiOPMSoundChip *_sound_chip = nullptr;
@@ -315,6 +320,9 @@ public:
 	void get_operator_params(const Ref<SiOPMOperatorParams> &r_params);
 	void set_wave_table(const Ref<SiOPMWaveTable> &p_wave_table);
 	void set_pcm_data(const Ref<SiOPMWavePCMData> &p_pcm_data);
+
+	// Makes random phases come out the same from here on as after any other reset.
+	static void reset_random_phase() { _phase_generator.seed(std::mt19937::default_seed); }
 
 	void note_on();
 	void note_off();
