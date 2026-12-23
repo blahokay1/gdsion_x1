@@ -1292,7 +1292,7 @@ void TranslatorUtil::parse_voice_setting(const Ref<SiMMLVoice> &p_voice, String 
 
 		} else if (command == "@er") {
 			for (int j = 0; j < 4; j++) {
-				params->operator_params.get(j)->envelope_reset_on_attack = (parsed_setting->get_string(2) != "1");
+				params->operator_params.get(j)->envelope_reset_on_attack = (parsed_setting->get_string(2) == "1");
 			}
 
 		} else if (command == "k") {
