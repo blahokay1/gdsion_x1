@@ -20,6 +20,8 @@ class MMLExecutor {
 	MMLEvent *_pointer = nullptr;
 
 	int _repeat_end_counter = 0;
+	// Whether anything has waited since the '$' loop was last entered.
+	bool _loop_took_time = false;
 	MMLEvent *_repeat_point = nullptr;
 
 	MMLEvent *_nop_event = nullptr;
@@ -61,6 +63,8 @@ public:
 	void bend_single_note(int p_to_note, int p_tick_length);
 
 	MMLEvent *publish_processing_event(MMLEvent *p_event);
+	// For waits that do not go through a processing event.
+	void note_time_passed() { _loop_took_time = true; }
 
 	// Handlers.
 

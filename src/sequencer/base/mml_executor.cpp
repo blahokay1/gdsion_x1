@@ -89,6 +89,7 @@ void MMLExecutor::bend_single_note(int p_to_note, int p_tick_length) {
 
 MMLEvent *MMLExecutor::publish_processing_event(MMLEvent *p_event) {
 	if (p_event->get_length() > 0) {
+		note_time_passed();
 		_current_tick_count += p_event->get_length();
 
 		_process_event->set_length(p_event->get_length());
@@ -149,6 +150,12 @@ MMLEvent *MMLExecutor::on_repeat_end(MMLEvent *p_event) {
 }
 
 MMLEvent *MMLExecutor::on_sequence_tail(MMLEvent *p_event) {
+	// A pass through the '$' loop that took no time would repeat forever without returning.
+	if (_repeat_point && _repeat_end_counter > 0 && !_loop_took_time) {
+		ERR_PRINT("MML: A loop that takes no time cannot repeat, so it ends here (nothing after '$' takes time, or the timer interval is 0).");
+		return nullptr;
+	}
+	_loop_took_time = false;
 	_repeat_end_counter++;
 
 	return _repeat_point;

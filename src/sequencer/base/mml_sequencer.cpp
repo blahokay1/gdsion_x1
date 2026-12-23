@@ -126,6 +126,10 @@ MMLEvent *MMLSequencer::_default_on_no_operation(MMLEvent *p_event) {
 }
 
 MMLEvent *MMLSequencer::_default_on_global_wait(MMLEvent *p_event) {
+	if (p_event->get_length() > 0) {
+		_current_executor->note_time_passed();
+	}
+
 	// Set processing length.
 	if (_current_executor->get_residue_sample_count() == 0) {
 		int sample_count_fixed = p_event->get_length() * _bpm->get_sample_per_tick() + _current_executor->get_decimal_fraction_sample_count();
