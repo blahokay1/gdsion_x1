@@ -7,6 +7,7 @@
 #include "siopm_sound_chip.h"
 
 #include <godot_cpp/core/class_db.hpp>
+#include "chip/channels/siopm_channel_fm.h"
 #include "chip/channels/siopm_channel_manager.h"
 #include "chip/siopm_operator_params.h"
 #include "chip/siopm_stream.h"
@@ -106,4 +107,6 @@ SiOPMSoundChip::~SiOPMSoundChip() {
 	}
 
 	SiOPMChannelManager::finalize();
+	// Destroying FM channels pools their operators, which point at this chip.
+	SiOPMChannelFM::finalize_pool();
 }

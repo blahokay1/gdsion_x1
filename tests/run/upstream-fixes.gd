@@ -14,8 +14,8 @@ const CHECKS_SCRIPT := "./run/upstream-fixes/checks.gd"
 const CHECK_GROUPS := { "render": 4, "stream": 4, "revoice": 5 }
 
 
-# Each group gets its own process: a second driver that plays a note after an
-# earlier driver has been freed crashes, and later tests create drivers too.
+# Each group gets its own process, so that a crash in one still lets the others
+# and the rest of the suite report.
 func run(_scene_tree: SceneTree) -> void:
 	for check_group: String in CHECK_GROUPS:
 		var output: Array = []
