@@ -159,28 +159,34 @@ int SiONVoice::set_by_mml(String p_mml) {
 	String command = res->get_string(1);
 	String data = res->get_string(3);
 
+	bool parsed = false;
 	if (command == "#@") {
-		TranslatorUtil::parse_siopm_params(channel_params, data);
+		parsed = TranslatorUtil::parse_siopm_params(channel_params, data);
 		chip_type = SiONChipType::CHIP_SIOPM;
 	} else if (command == "#OPL@") {
-		TranslatorUtil::parse_opl_params(channel_params, data);
+		parsed = TranslatorUtil::parse_opl_params(channel_params, data);
 		chip_type = SiONChipType::CHIP_OPL;
 	} else if (command == "#OPM@") {
-		TranslatorUtil::parse_opm_params(channel_params, data);
+		parsed = TranslatorUtil::parse_opm_params(channel_params, data);
 		chip_type = SiONChipType::CHIP_OPM;
 	} else if (command == "#OPN@") {
-		TranslatorUtil::parse_opn_params(channel_params, data);
+		parsed = TranslatorUtil::parse_opn_params(channel_params, data);
 		chip_type = SiONChipType::CHIP_OPN;
 	} else if (command == "#OPX@") {
-		TranslatorUtil::parse_opx_params(channel_params, data);
+		parsed = TranslatorUtil::parse_opx_params(channel_params, data);
 		chip_type = SiONChipType::CHIP_OPX;
 	} else if (command == "#MA@") {
-		TranslatorUtil::parse_ma3_params(channel_params, data);
+		parsed = TranslatorUtil::parse_ma3_params(channel_params, data);
 		chip_type = SiONChipType::CHIP_MA3;
 	} else if (command == "#AL@") {
-		TranslatorUtil::parse_al_params(channel_params, data);
+		parsed = TranslatorUtil::parse_al_params(channel_params, data);
 		chip_type = SiONChipType::CHIP_ANALOG_LIKE;
 	} else {
+		return -1;
+	}
+
+	if (!parsed) {
+		reset();
 		return -1;
 	}
 

@@ -26,7 +26,7 @@ class SiOPMWaveSamplerTable;
 class TranslatorUtil {
 
 	static Vector<int> _split_data_string(const Ref<SiOPMChannelParams> &p_params, String p_data_string, int p_channel_param_count, int p_operator_param_count, const String &p_command);
-	static void _check_operator_count(const Ref<SiOPMChannelParams> &p_params, int p_data_length, int p_channel_param_count, int p_operator_param_count, const String &p_command);
+	static bool _check_operator_count(const Ref<SiOPMChannelParams> &p_params, int p_data_length, int p_channel_param_count, int p_operator_param_count, const String &p_command);
 
 	static int _sanitize_param_loop(int p_value, int p_min, int p_max, const String &p_label);
 	static int _sanitize_param_clamp(int p_value, int p_min, int p_max, const String &p_label);
@@ -60,13 +60,13 @@ class TranslatorUtil {
 public:
 	// Channel params.
 
-	static void parse_siopm_params(const Ref<SiOPMChannelParams> &p_params, const String &p_data_string);
-	static void parse_opl_params(const Ref<SiOPMChannelParams> &p_params, const String &p_data_string);
-	static void parse_opm_params(const Ref<SiOPMChannelParams> &p_params, const String &p_data_string);
-	static void parse_opn_params(const Ref<SiOPMChannelParams> &p_params, const String &p_data_string);
-	static void parse_opx_params(const Ref<SiOPMChannelParams> &p_params, const String &p_data_string);
-	static void parse_ma3_params(const Ref<SiOPMChannelParams> &p_params, const String &p_data_string);
-	static void parse_al_params(const Ref<SiOPMChannelParams> &p_params, const String &p_data_string);
+	static bool parse_siopm_params(const Ref<SiOPMChannelParams> &p_params, const String &p_data_string);
+	static bool parse_opl_params(const Ref<SiOPMChannelParams> &p_params, const String &p_data_string);
+	static bool parse_opm_params(const Ref<SiOPMChannelParams> &p_params, const String &p_data_string);
+	static bool parse_opn_params(const Ref<SiOPMChannelParams> &p_params, const String &p_data_string);
+	static bool parse_opx_params(const Ref<SiOPMChannelParams> &p_params, const String &p_data_string);
+	static bool parse_ma3_params(const Ref<SiOPMChannelParams> &p_params, const String &p_data_string);
+	static bool parse_al_params(const Ref<SiOPMChannelParams> &p_params, const String &p_data_string);
 
 	static void set_siopm_params(const Ref<SiOPMChannelParams> &p_params, Vector<int> p_data);
 	static void set_opl_params(const Ref<SiOPMChannelParams> &p_params, Vector<int> p_data);

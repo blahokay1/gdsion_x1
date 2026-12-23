@@ -53,12 +53,14 @@ Vector<int> TranslatorUtil::_split_data_string(const Ref<SiOPMChannelParams> &p_
 	ERR_FAIL_V_MSG(Vector<int>(), vformat("Translator: Invalid parameter count in '%s' (channel: %d, each operator: %d).", p_command, p_channel_param_count, p_operator_param_count));
 }
 
-void TranslatorUtil::_check_operator_count(const Ref<SiOPMChannelParams> &p_params, int p_data_length, int p_channel_param_count, int p_operator_param_count, const String &p_command) {
+bool TranslatorUtil::_check_operator_count(const Ref<SiOPMChannelParams> &p_params, int p_data_length, int p_channel_param_count, int p_operator_param_count, const String &p_command) {
 	int op_count = (p_data_length - p_channel_param_count) / p_operator_param_count;
-	ERR_FAIL_COND_MSG(op_count > SiOPMChannelParams::MAX_OPERATORS, vformat("Translator: Invalid operator count in '%s' (parameters for: %d, max: %d).", p_command, op_count, SiOPMChannelParams::MAX_OPERATORS));
-	ERR_FAIL_COND_MSG((op_count * p_operator_param_count + p_channel_param_count) != p_data_length, vformat("Translator: Invalid parameter count in '%s' (total: %d, channel: %d, each operator: %d).", p_command, p_data_length, p_channel_param_count, p_operator_param_count));
+	ERR_FAIL_COND_V_MSG(p_data_length < p_channel_param_count, false, vformat("Translator: Too few parameters in '%s' (total: %d).", p_command, p_data_length));
+	ERR_FAIL_COND_V_MSG(op_count > SiOPMChannelParams::MAX_OPERATORS, false, vformat("Translator: Invalid operator count in '%s' (parameters for: %d, max: %d).", p_command, op_count, SiOPMChannelParams::MAX_OPERATORS));
+	ERR_FAIL_COND_V_MSG((op_count * p_operator_param_count + p_channel_param_count) != p_data_length, false, vformat("Translator: Invalid parameter count in '%s' (total: %d, channel: %d, each operator: %d).", p_command, p_data_length, p_channel_param_count, p_operator_param_count));
 
 	p_params->set_operator_count(op_count);
+	return true;
 }
 
 int TranslatorUtil::_sanitize_param_loop(int p_value, int p_min, int p_max, const String &p_label) {
@@ -373,61 +375,115 @@ void TranslatorUtil::_set_al_params_by_array(const Ref<SiOPMChannelParams> &p_pa
 	op_params0->sustain_level = _sanitize_param_loop(p_data[7], 0, 63, "SL");
 }
 
-void TranslatorUtil::parse_siopm_params(const Ref<SiOPMChannelParams> &p_params, const String &p_data_string) {
-	return _set_siopm_params_by_array(p_params, _split_data_string(p_params, p_data_string, 3, 15, "#@"));
+bool TranslatorUtil::parse_siopm_params(const Ref<SiOPMChannelParams> &p_params, const String &p_data_string) {
+	Vector<int> data = _split_data_string(p_params, p_data_string, 3, 15, "#@");
+	// Nothing comes back from a refused definition, and there is nothing to read then.
+	if (data.is_empty()) {
+		return p_data_string.is_empty();
+	}
+	_set_siopm_params_by_array(p_params, data);
+	return true;
 }
 
-void TranslatorUtil::parse_opl_params(const Ref<SiOPMChannelParams> &p_params, const String &p_data_string) {
-	return _set_opl_params_by_array(p_params, _split_data_string(p_params, p_data_string, 2, 11, "#OPL@"));
+bool TranslatorUtil::parse_opl_params(const Ref<SiOPMChannelParams> &p_params, const String &p_data_string) {
+	Vector<int> data = _split_data_string(p_params, p_data_string, 2, 11, "#OPL@");
+	// Nothing comes back from a refused definition, and there is nothing to read then.
+	if (data.is_empty()) {
+		return p_data_string.is_empty();
+	}
+	_set_opl_params_by_array(p_params, data);
+	return true;
 }
 
-void TranslatorUtil::parse_opm_params(const Ref<SiOPMChannelParams> &p_params, const String &p_data_string) {
-	return _set_opm_params_by_array(p_params, _split_data_string(p_params, p_data_string, 2, 11, "#OPM@"));
+bool TranslatorUtil::parse_opm_params(const Ref<SiOPMChannelParams> &p_params, const String &p_data_string) {
+	Vector<int> data = _split_data_string(p_params, p_data_string, 2, 11, "#OPM@");
+	// Nothing comes back from a refused definition, and there is nothing to read then.
+	if (data.is_empty()) {
+		return p_data_string.is_empty();
+	}
+	_set_opm_params_by_array(p_params, data);
+	return true;
 }
 
-void TranslatorUtil::parse_opn_params(const Ref<SiOPMChannelParams> &p_params, const String &p_data_string) {
-	return _set_opn_params_by_array(p_params, _split_data_string(p_params, p_data_string, 2, 10, "#OPN@"));
+bool TranslatorUtil::parse_opn_params(const Ref<SiOPMChannelParams> &p_params, const String &p_data_string) {
+	Vector<int> data = _split_data_string(p_params, p_data_string, 2, 10, "#OPN@");
+	// Nothing comes back from a refused definition, and there is nothing to read then.
+	if (data.is_empty()) {
+		return p_data_string.is_empty();
+	}
+	_set_opn_params_by_array(p_params, data);
+	return true;
 }
 
-void TranslatorUtil::parse_opx_params(const Ref<SiOPMChannelParams> &p_params, const String &p_data_string) {
-	return _set_opx_params_by_array(p_params, _split_data_string(p_params, p_data_string, 2, 12, "#OPX@"));
+bool TranslatorUtil::parse_opx_params(const Ref<SiOPMChannelParams> &p_params, const String &p_data_string) {
+	Vector<int> data = _split_data_string(p_params, p_data_string, 2, 12, "#OPX@");
+	// Nothing comes back from a refused definition, and there is nothing to read then.
+	if (data.is_empty()) {
+		return p_data_string.is_empty();
+	}
+	_set_opx_params_by_array(p_params, data);
+	return true;
 }
 
-void TranslatorUtil::parse_ma3_params(const Ref<SiOPMChannelParams> &p_params, const String &p_data_string) {
-	return _set_ma3_params_by_array(p_params, _split_data_string(p_params, p_data_string, 2, 12, "#MA@"));
+bool TranslatorUtil::parse_ma3_params(const Ref<SiOPMChannelParams> &p_params, const String &p_data_string) {
+	Vector<int> data = _split_data_string(p_params, p_data_string, 2, 12, "#MA@");
+	// Nothing comes back from a refused definition, and there is nothing to read then.
+	if (data.is_empty()) {
+		return p_data_string.is_empty();
+	}
+	_set_ma3_params_by_array(p_params, data);
+	return true;
 }
 
-void TranslatorUtil::parse_al_params(const Ref<SiOPMChannelParams> &p_params, const String &p_data_string) {
-	return _set_al_params_by_array(p_params, _split_data_string(p_params, p_data_string, 9, 0, "#AL@"));
+bool TranslatorUtil::parse_al_params(const Ref<SiOPMChannelParams> &p_params, const String &p_data_string) {
+	Vector<int> data = _split_data_string(p_params, p_data_string, 9, 0, "#AL@");
+	// Nothing comes back from a refused definition, and there is nothing to read then.
+	if (data.is_empty()) {
+		return p_data_string.is_empty();
+	}
+	_set_al_params_by_array(p_params, data);
+	return true;
 }
 
 void TranslatorUtil::set_siopm_params(const Ref<SiOPMChannelParams> &p_params, Vector<int> p_data) {
-	_check_operator_count(p_params, p_data.size(), 3, 15, "#@");
+	if (!_check_operator_count(p_params, p_data.size(), 3, 15, "#@")) {
+		return;
+	}
 	return _set_siopm_params_by_array(p_params, p_data);
 }
 
 void TranslatorUtil::set_opl_params(const Ref<SiOPMChannelParams> &p_params, Vector<int> p_data) {
-	_check_operator_count(p_params, p_data.size(), 2, 11, "#OPL@");
+	if (!_check_operator_count(p_params, p_data.size(), 2, 11, "#OPL@")) {
+		return;
+	}
 	return _set_opl_params_by_array(p_params, p_data);
 }
 
 void TranslatorUtil::set_opm_params(const Ref<SiOPMChannelParams> &p_params, Vector<int> p_data) {
-	_check_operator_count(p_params, p_data.size(), 2, 11, "#OPM@");
+	if (!_check_operator_count(p_params, p_data.size(), 2, 11, "#OPM@")) {
+		return;
+	}
 	return _set_opm_params_by_array(p_params, p_data);
 }
 
 void TranslatorUtil::set_opn_params(const Ref<SiOPMChannelParams> &p_params, Vector<int> p_data) {
-	_check_operator_count(p_params, p_data.size(), 2, 10, "#OPN@");
+	if (!_check_operator_count(p_params, p_data.size(), 2, 10, "#OPN@")) {
+		return;
+	}
 	return _set_opn_params_by_array(p_params, p_data);
 }
 
 void TranslatorUtil::set_opx_params(const Ref<SiOPMChannelParams> &p_params, Vector<int> p_data) {
-	_check_operator_count(p_params, p_data.size(), 2, 12, "#OPX@");
+	if (!_check_operator_count(p_params, p_data.size(), 2, 12, "#OPX@")) {
+		return;
+	}
 	return _set_opx_params_by_array(p_params, p_data);
 }
 
 void TranslatorUtil::set_ma3_params(const Ref<SiOPMChannelParams> &p_params, Vector<int> p_data) {
-	_check_operator_count(p_params, p_data.size(), 2, 12, "#MA@");
+	if (!_check_operator_count(p_params, p_data.size(), 2, 12, "#MA@")) {
+		return;
+	}
 	return _set_ma3_params_by_array(p_params, p_data);
 }
 
