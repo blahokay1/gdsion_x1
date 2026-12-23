@@ -11,7 +11,9 @@ The name of the synthesizer should be pronounced like the word "_scion_".
 
 This project is in the _beta_ phase. This means it's feature complete, but still requires some bug fixing and testing. Please make backups when working with prerelease libraries! [Bug reports](https://github.com/YuriSizov/gdsion/issues) are highly appreciated.
 
-The project is compatible with **[Godot 4.3](https://godotengine.org/download/archive/4.3-stable/)**.
+This fork is built for **[Godot 4.8](https://godotengine.org/download/archive/4.8-stable/)** and does not load in older versions. Build it from source (see [Building](#building)).
+
+The downloads below are the original project's release. It runs on Godot 4.3 or later and does not include this fork's fixes.
 
 ### Current release: 0.7-beta8
 

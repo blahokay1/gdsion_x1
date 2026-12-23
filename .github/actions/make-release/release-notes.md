@@ -5,7 +5,7 @@ Built from commit [${COMMIT_HASH}](https://github.com/YuriSizov/gdsion/commits/$
 * **[Download for Linux](https://github.com/YuriSizov/gdsion/releases/download/${VERSION_TAG}/libgdsion-linux.zip)**
 * **[Download for macOS](https://github.com/YuriSizov/gdsion/releases/download/${VERSION_TAG}/libgdsion-macos.zip)**
 * **[Download for Windows](https://github.com/YuriSizov/gdsion/releases/download/${VERSION_TAG}/libgdsion-windows.zip)**
-* **[Download for Web](https://github.com/YuriSizov/gdsion/releases/download/${VERSION_TAG}/libgdsion-web.zip)** (requires _Godot 4.3-beta1_ or later)
+* **[Download for Web](https://github.com/YuriSizov/gdsion/releases/download/${VERSION_TAG}/libgdsion-web.zip)** (requires _Godot 4.8_ or later)
 * **[Download for Android](https://github.com/YuriSizov/gdsion/releases/download/${VERSION_TAG}/libgdsion-android.zip)**
 
 _These archives contain GDSiON binaries for both debug and release exports._
