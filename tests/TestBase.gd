@@ -194,3 +194,22 @@ func _extract_godot_errors(buffer: String) -> String:
 			errors += line + "\n"
 
 	return errors
+
+# Runs each group of a CheckScript in its own process. The groups map a name to the
+# number of checks it reports, so that a silent early exit cannot pass.
+func _run_check_script(script: String, groups: Dictionary) -> void:
+	for check_group: String in groups:
+		var output: Array = []
+		var code := OS.execute(OS.get_executable_path(),
+				["--headless", "--path", ".", "-s", script, "--", check_group], output, true)
+
+		var reported := 0
+		for line in "".join(output).split("\n"):
+			if not line.begins_with("CHECK "):
+				continue
+			var parts := line.strip_edges().split(" ", false, 2)
+			reported += 1
+			_assert_equal(parts[2], parts[1], "ok")
+
+		_assert_equal("%s: exit code" % check_group, code, 0)
+		_assert_equal("%s: checks reported" % check_group, reported, groups[check_group])
