@@ -77,7 +77,7 @@ void SiMMLEnvelopeTable::from_vector(Vector<int> p_table, int p_loop_point) {
 }
 
 void SiMMLEnvelopeTable::to_vector(int p_length, Vector<int> *r_destination, int p_min, int p_max) {
-	r_destination->resize_zeroed(p_length);
+	r_destination->resize_initialized(p_length);
 
 	_data->front();
 

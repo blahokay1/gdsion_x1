@@ -10,7 +10,7 @@ void SiEffectComposite::_set_slot_effects_bind(int p_slot, TypedArray<SiEffectBa
 	Vector<Ref<SiEffectBase>> effects;
 
 	for (int i = 0; i < p_effects.size(); i++) {
-		effects.push_back(p_effects[i]);
+		effects.push_back(Ref<SiEffectBase>(p_effects[i]));
 	}
 
 	set_slot_effects(p_slot, effects);
@@ -47,7 +47,7 @@ int SiEffectComposite::process(int p_channels, Vector<double> *r_buffer, int p_s
 
 		Vector<double> *slot_buffer = &_slots[i].buffer;
 		if (slot_buffer->size() < r_buffer->size()) {
-			slot_buffer->resize_zeroed(r_buffer->size());
+			slot_buffer->resize_initialized(r_buffer->size());
 		}
 
 		for (int j = p_start_index; j < (p_start_index + p_length); j++) {

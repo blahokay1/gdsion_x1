@@ -58,7 +58,7 @@ Ref<SiOPMWaveTable> SiONDriver::set_wave_table(int p_index, Vector<double> p_tab
 	}
 
 	Vector<int> wave_data = TransformerUtil::transform_pcm_data(p_table, 1);
-	wave_data.resize_zeroed(1 << bits);
+	wave_data.resize_initialized(1 << bits);
 
 	Ref<SiOPMWaveTable> wave_table = memnew(SiOPMWaveTable(wave_data));
 	SiOPMRefTable::get_instance()->register_wave_table(p_index, wave_table);
@@ -108,7 +108,7 @@ SiMMLTrack *SiONDriver::create_user_controllable_track(int p_track_id) {
 }
 
 void SiONDriver::notify_user_defined_track(int p_event_trigger_id, int p_note) {
-	SiONTrackEvent *event = memnew(SiONTrackEvent(SiONTrackEvent::USER_DEFINED, this, nullptr, sequencer->get_stream_writing_residue(), p_note, p_event_trigger_id));
+	Ref<SiONTrackEvent> event = memnew(SiONTrackEvent(SiONTrackEvent::USER_DEFINED, this, nullptr, sequencer->get_stream_writing_residue(), p_note, p_event_trigger_id));
 	_track_event_queue.push_back(event);
 }
 
@@ -286,7 +286,7 @@ void SiONDriver::set_max_track_count(int p_value) {
 }
 
 void SiONDriver::_update_volume() {
-	double db_volume = Math::linear2db(_master_volume * _fader_volume);
+	double db_volume = Math::linear_to_db(_master_volume * _fader_volume);
 	_audio_player->set_volume_db(db_volume);
 }
 
@@ -368,7 +368,7 @@ void SiONDriver::_prepare_render(const Variant &p_data, int p_buffer_size, int p
 	_prepare_process(p_data, p_reset_effector);
 
 	_render_buffer.clear();
-	_render_buffer.resize_zeroed(p_buffer_size);
+	_render_buffer.resize_initialized(p_buffer_size);
 
 	_render_buffer_channel_num = (p_buffer_channel_num == 2 ? 2 : 1);
 	_render_buffer_size_max = p_buffer_size;
@@ -400,7 +400,7 @@ bool SiONDriver::_rendering() {
 
 	// Extend the buffer.
 	if (_render_buffer.size() < (_render_buffer_index + buffer_extension)) {
-		_render_buffer.resize_zeroed(_render_buffer_index + buffer_extension);
+		_render_buffer.resize_initialized(_render_buffer_index + buffer_extension);
 	}
 
 	// Read the output.

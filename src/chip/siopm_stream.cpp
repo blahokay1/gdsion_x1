@@ -9,7 +9,7 @@
 #include "chip/siopm_ref_table.h"
 
 void SiOPMStream::resize(int p_length) {
-	buffer.resize_zeroed(p_length);
+	buffer.resize_initialized(p_length);
 }
 
 void SiOPMStream::clear() {

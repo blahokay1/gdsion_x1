@@ -63,7 +63,7 @@ MMLSequence *MMLSequenceGroup::get_head_sequence() const {
 MMLSequence *MMLSequenceGroup::get_sequence(int p_index) const {
 	ERR_FAIL_INDEX_V(p_index, _sequences.size(), nullptr);
 
-	return _sequences[p_index];
+	return _sequences.get(p_index);
 }
 
 int MMLSequenceGroup::get_sequence_count() const {

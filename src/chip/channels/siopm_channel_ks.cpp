@@ -261,5 +261,5 @@ String SiOPMChannelKS::_to_string() const {
 }
 
 SiOPMChannelKS::SiOPMChannelKS(SiOPMSoundChip *p_chip) : SiOPMChannelFM(p_chip) {
-	_ks_delay_buffer.resize_zeroed(KS_BUFFER_SIZE);
+	_ks_delay_buffer.resize_initialized(KS_BUFFER_SIZE);
 }

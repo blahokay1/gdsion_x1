@@ -18,7 +18,7 @@ PackedStringArray split_string_by_regex(const String &p_string, const String &p_
 template <class T, size_t S>
 Vector<T> make_vector(T (&p_array)[S]) {
 	Vector<T> vector;
-	vector.resize_zeroed(S);
+	vector.resize_initialized(S);
 
 	for (int i = 0; i < S; i++) {
 		vector.write[i] = p_array[i];

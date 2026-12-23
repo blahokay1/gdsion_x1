@@ -468,9 +468,9 @@ SiOPMChannelBase::SiOPMChannelBase(SiOPMSoundChip *p_chip) {
 	_process_function = Callable(this, "_no_process");
 
 	_streams.clear();
-	_streams.resize_zeroed(SiOPMSoundChip::STREAM_SEND_SIZE);
+	_streams.resize_initialized(SiOPMSoundChip::STREAM_SEND_SIZE);
 	_volumes.clear();
-	_volumes.resize_zeroed(SiOPMSoundChip::STREAM_SEND_SIZE);
+	_volumes.resize_initialized(SiOPMSoundChip::STREAM_SEND_SIZE);
 }
 
 #undef COPY_TL_TABLE

@@ -76,12 +76,12 @@ void SiEffector::register_effect(const String &p_name) {
 Ref<SiEffectBase> SiEffector::get_effect_instance(const String &p_name) {
 	ERR_FAIL_COND_V_MSG(!_effect_instances.has(p_name), Ref<SiEffectBase>(), vformat("SiEffector: Effect called '%s' does not exist.", p_name));
 
-	List<Ref<SiEffectBase>> instances = _effect_instances[p_name];
+	List<Ref<SiEffectBase>> instances(_effect_instances[p_name]);
 
 	// Check if we have free instances to reuse first.
 	for (int i = 0; i < instances.size(); i++) {
-		if (instances[i]->is_free()) {
-			Ref<SiEffectBase> effect = instances[i];
+		if (instances.get(i)->is_free()) {
+			Ref<SiEffectBase> effect = instances.get(i);
 
 			effect->set_free(false);
 			effect->reset();
@@ -341,7 +341,7 @@ SiEffector::SiEffector(SiOPMSoundChip *p_chip) {
 	_sound_chip = p_chip;
 
 	_master_effect = memnew(SiEffectStream(_sound_chip, _sound_chip->get_output_stream()));
-	_global_effects.resize_zeroed(SiOPMSoundChip::STREAM_SEND_SIZE);
+	_global_effects.resize_initialized(SiOPMSoundChip::STREAM_SEND_SIZE);
 	_global_effects.write[0] = _master_effect;
 
 	// Register default effect instances.

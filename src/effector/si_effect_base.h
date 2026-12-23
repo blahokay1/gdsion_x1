@@ -7,6 +7,7 @@
 #ifndef SI_EFFECT_BASE_H
 #define SI_EFFECT_BASE_H
 
+#include <godot_cpp/classes/ref.hpp>
 #include <godot_cpp/classes/ref_counted.hpp>
 #include <godot_cpp/templates/vector.hpp>
 

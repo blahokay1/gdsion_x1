@@ -42,7 +42,7 @@ void SiOPMWaveSamplerTable::clear() {
 
 SiOPMWaveSamplerTable::SiOPMWaveSamplerTable() :
 		SiOPMWaveBase(SiONModuleType::MODULE_SAMPLE) {
-	_table.resize_zeroed(SiOPMRefTable::SAMPLER_DATA_MAX);
+	_table.resize_initialized(SiOPMRefTable::SAMPLER_DATA_MAX);
 
 	clear();
 }

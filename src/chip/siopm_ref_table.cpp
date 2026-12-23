@@ -290,7 +290,7 @@ void SiOPMRefTable::_create_pg_tables() {
 		}
 	}
 
-	pitch_table.resize_zeroed(SiONPitchTableType::PITCH_TABLE_MAX);
+	pitch_table.resize_initialized(SiONPitchTableType::PITCH_TABLE_MAX);
 
 	// Pitch table.
 	{
@@ -320,7 +320,7 @@ void SiOPMRefTable::_create_pg_tables() {
 		// OPM
 		{
 			Vector<int> table;
-			table.resize_zeroed(PITCH_TABLE_SIZE);
+			table.resize_initialized(PITCH_TABLE_SIZE);
 
 			double pitch_value = 0;
 			double pitch_coef = 8.175798915643707 * PHASE_MAX / sampling_rate; // dphase @ MIDI note number = 0
@@ -343,7 +343,7 @@ void SiOPMRefTable::_create_pg_tables() {
 		// PCM
 		{
 			Vector<int> table;
-			table.resize_zeroed(PITCH_TABLE_SIZE);
+			table.resize_initialized(PITCH_TABLE_SIZE);
 
 			double pitch_value = 0;
 			// dphase = pitchTablePCM[pitchIndex] >> (table_size (= PHASE_BITS - waveTable.fixedBits))
@@ -367,7 +367,7 @@ void SiOPMRefTable::_create_pg_tables() {
 		// PSG (table_size = 16)
 		{
 			Vector<int> table;
-			table.resize_zeroed(PITCH_TABLE_SIZE);
+			table.resize_initialized(PITCH_TABLE_SIZE);
 
 			double pitch_value = 0;
 			double pitch_coef = psg_clock * (PHASE_MAX >> 4) / sampling_rate;
@@ -399,7 +399,7 @@ void SiOPMRefTable::_create_pg_tables() {
 		{
 			int table_size = 32 << HALF_TONE_BITS;
 			Vector<int> table;
-			table.resize_zeroed(table_size);
+			table.resize_initialized(table_size);
 
 			// noise_phase_shift = pitchTable[SiONPitchTableType::PITCH_TABLE_OPM_NOISE][noiseFreq] >> (PHASE_BITS - waveTable.fixedBits).
 			double pitch_coef = PHASE_MAX * clock_ratio; // clock_ratio = ((clock/64)/rate) << CLOCK_RATIO_BITS
@@ -424,7 +424,7 @@ void SiOPMRefTable::_create_pg_tables() {
 		{
 			int table_size = 32 << HALF_TONE_BITS;
 			Vector<int> table;
-			table.resize_zeroed(table_size);
+			table.resize_initialized(table_size);
 
 			// noise_phase_shift = ((1<<PHASE_BIT)  /  ((nf/(clock/16))[sec]  /  (1/44100)[sec])) >> (PHASE_BIT - waveTable.fixedBits)
 			double pitch_coef = PHASE_MAX * (double)fm_clock / (sampling_rate * 16);
@@ -447,7 +447,7 @@ void SiOPMRefTable::_create_pg_tables() {
 
 			int table_size = 16 << HALF_TONE_BITS;
 			Vector<int> table;
-			table.resize_zeroed(table_size);
+			table.resize_initialized(table_size);
 
 			// noise_phase_shift = ((1<<PHASE_BIT)  /  ((nf/clock)[sec]  /  (1/44100)[sec])) >> (PHASE_BIT - waveTable.fixedBits)
 			double pitch_coef = PHASE_MAX * psg_clock / sampling_rate;
@@ -475,7 +475,7 @@ void SiOPMRefTable::_create_pg_tables() {
 
 			int table_size = 64 << HALF_TONE_BITS;
 			Vector<int> table;
-			table.resize_zeroed(table_size);
+			table.resize_initialized(table_size);
 
 			// noise_phase_shift = ((1<<PHASE_BIT)  /  ((nf/clock)[sec]  /  (1/44100)[sec])) >> (PHASE_BIT - waveTable.fixedBits)
 			double pitch_coef = PHASE_MAX * 1048576.0 / sampling_rate; // gb clock = 1048576
@@ -566,25 +566,25 @@ void SiOPMRefTable::_create_wave_samples() {
 		int table_size = calculate_log_table_index(1);
 
 		Vector<int> no_wave_table_wave;
-		no_wave_table_wave.resize_zeroed(table_size);
+		no_wave_table_wave.resize_initialized(table_size);
 		no_wave_table = Ref<SiOPMWaveTable>(memnew(SiOPMWaveTable(no_wave_table_wave, SiONPitchTableType::PITCH_TABLE_PCM)));
 
 		Vector<int> no_wave_table_opm_wave;
-		no_wave_table_opm_wave.resize_zeroed(table_size);
+		no_wave_table_opm_wave.resize_initialized(table_size);
 		no_wave_table_opm = Ref<SiOPMWaveTable>(memnew(SiOPMWaveTable(no_wave_table_opm_wave, SiONPitchTableType::PITCH_TABLE_OPM)));
 
-		wave_tables.resize_zeroed(DEFAULT_PG_MAX);
+		wave_tables.resize_initialized(DEFAULT_PG_MAX);
 		wave_tables.fill(no_wave_table);
-		sampler_tables.resize_zeroed(SAMPLER_TABLE_MAX);
+		sampler_tables.resize_initialized(SAMPLER_TABLE_MAX);
 		for (int i = 0; i < SAMPLER_TABLE_MAX; i++) {
 			Ref<SiOPMWaveSamplerTable> sampler = memnew(SiOPMWaveSamplerTable);
 			sampler->clear();
 			sampler_tables.write[i] = sampler;
 		}
 
-		_custom_wave_tables.resize_zeroed(WAVE_TABLE_MAX);
+		_custom_wave_tables.resize_initialized(WAVE_TABLE_MAX);
 		_custom_wave_tables.fill(nullptr);
-		_pcm_voices.resize_zeroed(PCM_DATA_MAX);
+		_pcm_voices.resize_initialized(PCM_DATA_MAX);
 		_pcm_voices.fill(Ref<SiMMLVoice>());
 	}
 
@@ -594,7 +594,7 @@ void SiOPMRefTable::_create_wave_samples() {
 		int table_size = SAMPLING_TABLE_SIZE;
 
 		Vector<int> table;
-		table.resize_zeroed(table_size);
+		table.resize_initialized(table_size);
 
 		double value_delta = 6.283185307179586 / table_size;
 		double value_base = value_delta * 0.5;
@@ -618,9 +618,9 @@ void SiOPMRefTable::_create_wave_samples() {
 			int table_size = SAMPLING_TABLE_SIZE;
 
 			Vector<int> table1;
-			table1.resize_zeroed(table_size);
+			table1.resize_initialized(table_size);
 			Vector<int> table2;
-			table2.resize_zeroed(table_size);
+			table2.resize_initialized(table_size);
 
 			double value_delta = 1.0 / table_step;
 			double value_base = value_delta * 0.5;
@@ -644,7 +644,7 @@ void SiOPMRefTable::_create_wave_samples() {
 			int table_size = 32;
 
 			Vector<int> table;
-			table.resize_zeroed(table_size);
+			table.resize_initialized(table_size);
 
 			double value_delta = 0.0625;
 			double value_base = -0.96875;
@@ -668,7 +668,7 @@ void SiOPMRefTable::_create_wave_samples() {
 			int table_size = SAMPLING_TABLE_SIZE;
 
 			Vector<int> table;
-			table.resize_zeroed(table_size);
+			table.resize_initialized(table_size);
 
 			double value_delta = 1.0 / table_step;
 			double value_base = value_delta * 0.5;
@@ -690,7 +690,7 @@ void SiOPMRefTable::_create_wave_samples() {
 		// FC triangle wave.
 		{
 			Vector<int> table;
-			table.resize_zeroed(32);
+			table.resize_initialized(32);
 
 			double value_delta = 0.125;
 			double value_base = 0.125;
@@ -733,7 +733,7 @@ void SiOPMRefTable::_create_wave_samples() {
 		{
 			for (int j = 0; j < 16; j++) {
 				Vector<int> table;
-				table.resize_zeroed(16);
+				table.resize_initialized(16);
 
 				for (int i = 0; i < 16; i++) {
 					table.write[i] = (i < j ? base_table[0] : base_table[1]);
@@ -749,7 +749,7 @@ void SiOPMRefTable::_create_wave_samples() {
 
 			for (int j = 0; j < 16; j++) {
 				Vector<int> table;
-				table.resize_zeroed(32);
+				table.resize_initialized(32);
 
 				int i = 0;
 				int table_step = j << 1;
@@ -774,7 +774,7 @@ void SiOPMRefTable::_create_wave_samples() {
 		};
 
 		Vector<int> table;
-		table.resize_zeroed(32);
+		table.resize_initialized(32);
 
 		for (int i = 0; i < 32; i++) {
 			table.write[i] = calculate_log_table_index((double)ref_table[i] / 128.0);
@@ -786,9 +786,9 @@ void SiOPMRefTable::_create_wave_samples() {
 	// Pseudo sync wave tables.
 	{
 		Vector<int> table1;
-		table1.resize_zeroed(SAMPLING_TABLE_SIZE);
+		table1.resize_initialized(SAMPLING_TABLE_SIZE);
 		Vector<int> table2;
-		table2.resize_zeroed(SAMPLING_TABLE_SIZE);
+		table2.resize_initialized(SAMPLING_TABLE_SIZE);
 
 		int table_step = SAMPLING_TABLE_SIZE;
 		double value_delta = 1.0 / table_step;
@@ -813,9 +813,9 @@ void SiOPMRefTable::_create_wave_samples() {
 		// NOTE: Naive implementation. Details are shown in MAME or VirtuaNes source.
 		{
 			Vector<int> table1;
-			table1.resize_zeroed(NOISE_TABLE_SIZE);
+			table1.resize_initialized(NOISE_TABLE_SIZE);
 			Vector<int> table2;
-			table2.resize_zeroed(NOISE_TABLE_SIZE);
+			table2.resize_initialized(NOISE_TABLE_SIZE);
 
 			int table_step = NOISE_TABLE_SIZE;
 
@@ -840,7 +840,7 @@ void SiOPMRefTable::_create_wave_samples() {
 		//NOTE: Naive implementation. 93*11=1023 approx.-> 1024.
 		{
 			Vector<int> table;
-			table.resize_zeroed(SAMPLING_TABLE_SIZE);
+			table.resize_initialized(SAMPLING_TABLE_SIZE);
 
 			int table_step = SAMPLING_TABLE_SIZE;
 			int value_base = 1; // 15bit LFSR
@@ -858,7 +858,7 @@ void SiOPMRefTable::_create_wave_samples() {
 		// GB short noise.
 		{
 			Vector<int> table;
-			table.resize_zeroed(128);
+			table.resize_initialized(128);
 
 			int value_base = 0xffff; // 16bit LFSR
 			int value_offset = 0;
@@ -877,7 +877,7 @@ void SiOPMRefTable::_create_wave_samples() {
 		// Periodic noise.
 		{
 			Vector<int> table;
-			table.resize_zeroed(16);
+			table.resize_initialized(16);
 
 			table.write[0] = calculate_log_table_index(SQUARE_WAVE_OUTPUT);
 			for (int i = 1; i < 16; i++) {
@@ -891,7 +891,7 @@ void SiOPMRefTable::_create_wave_samples() {
 		{
 			Vector<int> base_table = wave_tables[SiONPulseGeneratorType::PULSE_NOISE_WHITE]->get_wavelet();
 			Vector<int> table;
-			table.resize_zeroed(NOISE_TABLE_SIZE);
+			table.resize_initialized(NOISE_TABLE_SIZE);
 
 			int table_step = NOISE_TABLE_SIZE;
 
@@ -917,7 +917,7 @@ void SiOPMRefTable::_create_wave_samples() {
 		{
 			Vector<int> base_table = wave_tables[SiONPulseGeneratorType::PULSE_NOISE_WHITE]->get_wavelet();
 			Vector<int> table;
-			table.resize_zeroed(NOISE_TABLE_SIZE);
+			table.resize_initialized(NOISE_TABLE_SIZE);
 
 			int table_step = NOISE_TABLE_SIZE;
 
@@ -945,7 +945,7 @@ void SiOPMRefTable::_create_wave_samples() {
 		{
 			Vector<int> base_table = wave_tables[SiONPulseGeneratorType::PULSE_NOISE_SHORT]->get_wavelet();
 			Vector<int> table;
-			table.resize_zeroed(SAMPLING_TABLE_SIZE);
+			table.resize_initialized(SAMPLING_TABLE_SIZE);
 
 			for (int j = 0; j < SAMPLING_TABLE_SIZE; j++) {
 				int i = j * 11;
@@ -979,9 +979,9 @@ void SiOPMRefTable::_create_wave_samples() {
 			prev = curr;
 
 			Vector<int> table1;
-			table1.resize_zeroed(SAMPLING_TABLE_SIZE);
+			table1.resize_initialized(SAMPLING_TABLE_SIZE);
 			Vector<int> table2;
-			table2.resize_zeroed(SAMPLING_TABLE_SIZE);
+			table2.resize_initialized(SAMPLING_TABLE_SIZE);
 
 			int table_step = table_offset - curr;
 
@@ -1038,7 +1038,7 @@ void SiOPMRefTable::_create_wave_samples() {
 		// 7 - downwards saw wave with sine flattening. Best name I can come up with, not sure if there is a more common description.
 		{
 			Vector<int> table1;
-			table1.resize_zeroed(SAMPLING_TABLE_SIZE);
+			table1.resize_initialized(SAMPLING_TABLE_SIZE);
 
 			int table_step = SAMPLING_TABLE_SIZE >> 2;
 			int table_offset = SAMPLING_TABLE_SIZE >> 1;
@@ -1065,7 +1065,7 @@ void SiOPMRefTable::_create_wave_samples() {
 		{
 			Vector<int> base_table = wave_tables[SiONPulseGeneratorType::PULSE_SINE]->get_wavelet();
 			Vector<int> table;
-			table.resize_zeroed(SAMPLING_TABLE_SIZE);
+			table.resize_initialized(SAMPLING_TABLE_SIZE);
 
 			int j = 0;
 			for (int i = 0; i<SAMPLING_TABLE_SIZE; i++) {
@@ -1124,7 +1124,7 @@ void SiOPMRefTable::_create_ma3_waveset(int p_index, const Ref<SiOPMWaveTable> &
 	// 1 - Half wave.
 	{
 		Vector<int> table;
-		table.resize_zeroed(SAMPLING_TABLE_SIZE);
+		table.resize_initialized(SAMPLING_TABLE_SIZE);
 		int table_offset = SAMPLING_TABLE_SIZE >> 1;
 		for (int i = 0; i < table_offset; i++) {
 			table.write[i]                = basic_waveform[i];
@@ -1136,7 +1136,7 @@ void SiOPMRefTable::_create_ma3_waveset(int p_index, const Ref<SiOPMWaveTable> &
 	// 2 - Half wave doubled.
 	{
 		Vector<int> table;
-		table.resize_zeroed(SAMPLING_TABLE_SIZE);
+		table.resize_initialized(SAMPLING_TABLE_SIZE);
 		int table_offset = SAMPLING_TABLE_SIZE >> 1;
 		for (int i = 0; i < table_offset; i++) {
 			table.write[i]                = basic_waveform[i];
@@ -1148,7 +1148,7 @@ void SiOPMRefTable::_create_ma3_waveset(int p_index, const Ref<SiOPMWaveTable> &
 	// 3 - Quarter wave doubled.
 	{
 		Vector<int> table;
-		table.resize_zeroed(SAMPLING_TABLE_SIZE);
+		table.resize_initialized(SAMPLING_TABLE_SIZE);
 		int table_offset = SAMPLING_TABLE_SIZE >> 2;
 		for (int i = 0; i < table_offset; i++) {
 			table.write[i]                    = basic_waveform[i];
@@ -1162,7 +1162,7 @@ void SiOPMRefTable::_create_ma3_waveset(int p_index, const Ref<SiOPMWaveTable> &
 	// 4 - Sped up wave.
 	{
 		Vector<int> table;
-		table.resize_zeroed(SAMPLING_TABLE_SIZE);
+		table.resize_initialized(SAMPLING_TABLE_SIZE);
 		int table_offset = SAMPLING_TABLE_SIZE >> 1;
 		for (int i = 0; i < table_offset; i++) {
 			table.write[i]                = basic_waveform[i << 1];
@@ -1174,7 +1174,7 @@ void SiOPMRefTable::_create_ma3_waveset(int p_index, const Ref<SiOPMWaveTable> &
 	// 5 - Sped up half wave doubled.
 	{
 		Vector<int> table;
-		table.resize_zeroed(SAMPLING_TABLE_SIZE);
+		table.resize_initialized(SAMPLING_TABLE_SIZE);
 		int table_offset = SAMPLING_TABLE_SIZE >> 2;
 		for (int i = 0; i < table_offset; i++) {
 			table.write[i]                  = basic_waveform[i << 1];

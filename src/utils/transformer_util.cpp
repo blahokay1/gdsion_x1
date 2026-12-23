@@ -23,7 +23,7 @@ Vector<int> TransformerUtil::transform_pcm_data(Vector<double> p_source, int p_s
 
 	if (p_src_channel_count == p_channel_count || p_channel_count == 0) {
 		int target_size = p_source.size();
-		result.resize_zeroed(target_size);
+		result.resize_initialized(target_size);
 
 		for (int i = 0; i < target_size; i++) {
 			result.write[i] = SiOPMRefTable::calculate_log_table_index(p_source[i]);
@@ -35,7 +35,7 @@ Vector<int> TransformerUtil::transform_pcm_data(Vector<double> p_source, int p_s
 
 	} else if (p_src_channel_count == 2) { // p_channel_count == 1
 		int target_size = p_source.size() >> 1;
-		result.resize_zeroed(target_size);
+		result.resize_initialized(target_size);
 
 		int j = 0;
 		for (int i = 0; i < target_size; i++) {
@@ -53,7 +53,7 @@ Vector<int> TransformerUtil::transform_pcm_data(Vector<double> p_source, int p_s
 
 	} else { // p_src_channel_count == 1, p_channel_count == 2
 		int target_size = p_source.size();
-		result.resize_zeroed(target_size << 1);
+		result.resize_initialized(target_size << 1);
 
 		int j = 0;
 		for (int i = 0; i < target_size; i++) {
@@ -81,7 +81,7 @@ Vector<double> TransformerUtil::transform_sampler_data(Vector<double> p_source, 
 
 	} else if (p_src_channel_count == 2) { // p_channel_count == 1
 		int target_size = p_source.size() >> 1;
-		result.resize_zeroed(target_size);
+		result.resize_initialized(target_size);
 
 		for (int i = 0, j = 0; i < target_size; i++, j += 2) {
 			result.write[i] = (p_source[j] + p_source[j + 1]) * 0.5;
@@ -89,7 +89,7 @@ Vector<double> TransformerUtil::transform_sampler_data(Vector<double> p_source, 
 
 	} else { // p_src_channel_count == 1, p_channel_count == 2
 		int target_size = p_source.size();
-		result.resize_zeroed(target_size << 1);
+		result.resize_initialized(target_size << 1);
 
 		for (int i = 0, j = 0; i < target_size; i++, j += 2) {
 			result.write[j] = p_source[i];
@@ -108,7 +108,7 @@ Vector<double> TransformerUtil::wave_color_to_vector(uint32_t p_color, int p_wav
 	for (int length = SiOPMRefTable::SAMPLING_TABLE_SIZE >> 1; length != 0; length >>= 1) {
 		bits++;
 	}
-	result.resize_zeroed(1 << bits);
+	result.resize_initialized(1 << bits);
 
 	double bars[7];
 	uint32_t color = p_color;

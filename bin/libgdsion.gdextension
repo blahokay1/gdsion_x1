@@ -1,6 +1,6 @@
 [configuration]
 
-compatibility_minimum = "4.3"
+compatibility_minimum = "4.8"
 entry_symbol = "gdsion_library_init"
 
 [libraries]

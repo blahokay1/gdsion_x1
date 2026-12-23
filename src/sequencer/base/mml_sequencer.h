@@ -7,6 +7,7 @@
 #ifndef MML_SEQUENCER_H
 #define MML_SEQUENCER_H
 
+#include <godot_cpp/classes/ref.hpp>
 #include <godot_cpp/templates/hash_map.hpp>
 #include <godot_cpp/variant/callable.hpp>
 #include <godot_cpp/variant/string.hpp>

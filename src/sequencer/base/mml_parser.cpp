@@ -133,7 +133,7 @@ void MMLParser::get_command_letters(HashMap<int, String> *r_letter_map) {
 
 int MMLParser::_register_system_event_string(String p_event) {
 	if (_system_event_strings.size() <= _system_event_index) {
-		_system_event_strings.resize_zeroed(_system_event_strings.size() * 2);
+		_system_event_strings.resize_initialized(_system_event_strings.size() * 2);
 	}
 
 	_system_event_strings.write[_system_event_index] = p_event;
@@ -149,7 +149,7 @@ String MMLParser::get_system_event_string(MMLEvent *p_event) {
 
 int MMLParser::_register_sequence_mml_strings(String p_mml) {
 	if (_sequence_mml_strings.size() <= _sequence_mml_index) {
-		_sequence_mml_strings.resize_zeroed(_sequence_mml_strings.size() * 2);
+		_sequence_mml_strings.resize_initialized(_sequence_mml_strings.size() * 2);
 	}
 
 	_sequence_mml_strings.write[_sequence_mml_index] = p_mml;
@@ -735,7 +735,7 @@ void MMLParser::_op_repeat_begin(int p_count) {
 void MMLParser::_op_repeat_break() {
 	ERR_FAIL_COND_MSG(_repeat_stack.size() == 0, "MMLParser: Not enough items in the repeat stack for command '|'.");
 	_add_mml_event(MMLEvent::REPEAT_BREAK);
-	_last_event->set_jump(_repeat_stack[0]);
+	_last_event->set_jump(_repeat_stack.get(0));
 }
 
 void MMLParser::_op_repeat_end(int p_count) {
@@ -811,10 +811,10 @@ MMLParser::MMLParser() {
 	}
 
 	// This is only the initial size, it will grow automatically as needed.
-	_system_event_strings.resize_zeroed(32);
-	_sequence_mml_strings.resize_zeroed(32);
+	_system_event_strings.resize_initialized(32);
+	_sequence_mml_strings.resize_initialized(32);
 
-	_key_signature_custom.resize_zeroed(7);
+	_key_signature_custom.resize_initialized(7);
 
 	_terminator = memnew(MMLEvent(0));
 }

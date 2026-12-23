@@ -7,6 +7,7 @@
 #ifndef MML_DATA_H
 #define MML_DATA_H
 
+#include <godot_cpp/classes/ref.hpp>
 #include <godot_cpp/classes/ref_counted.hpp>
 #include <godot_cpp/templates/list.hpp>
 #include "sequencer/base/beats_per_minute.h"
@@ -77,7 +78,7 @@ public:
 
 	double get_bpm_from_tcommand(int p_param);
 
-	List<Ref<MMLSystemCommand>> get_system_commands() const { return _system_commands; }
+	List<Ref<MMLSystemCommand>> get_system_commands() const { return List<Ref<MMLSystemCommand>>(_system_commands); }
 	void add_system_command(const Ref<MMLSystemCommand> &p_command);
 
 	// Sequences.

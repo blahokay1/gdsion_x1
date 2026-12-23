@@ -51,7 +51,7 @@ void MMLData::add_system_command(const Ref<MMLSystemCommand> &p_command) {
 MMLSequence *MMLData::append_new_sequence(List<MMLEvent *> p_events) {
 	MMLSequence *sequence = _sequence_group->append_new_sequence();
 	if (sequence) {
-		sequence->from_vector(p_events);
+		sequence->from_vector(List<MMLEvent *>(p_events));
 	}
 
 	return sequence;

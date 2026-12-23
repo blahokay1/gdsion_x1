@@ -879,7 +879,7 @@ void SiONVoicePresetUtil::_create_ma3_voice(const String &p_key, const String &p
 
 void SiONVoicePresetUtil::_create_wave_table_voice(const String &p_key, const String &p_name, int p_wave_shape, int p_attack_rate, int p_decay_rate, int p_sustain_rate, int p_release_rate, int p_sustain_level, int p_total_level, int p_multiple) {
 	Ref<SiONVoice> voice = memnew(SiONVoice(SiONModuleType::MODULE_SCC, p_wave_shape));
-	voice->set_wave_data(_wave_tables[p_wave_shape]);
+	voice->set_wave_data(_wave_tables.get(p_wave_shape));
 	voice->set_envelope(p_attack_rate, p_decay_rate, p_sustain_rate, p_release_rate, p_sustain_level, p_total_level + 4);
 	voice->get_channel_params()->get_operator_params(0)->set_multiple(p_multiple);
 

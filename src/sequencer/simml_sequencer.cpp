@@ -636,7 +636,7 @@ bool SiMMLSequencer::_try_set_sampler_wave(int p_index, String p_mml) {
 
 	Ref<SiMMLData> simml_data = mml_data;
 	Ref<SiOPMWaveSamplerTable> table = simml_data->get_sampler_table(bank);
-	return TranslatorUtil::parse_sampler_wave(table, index, p_mml, SiOPMRefTable::get_instance()->sound_reference);
+	return TranslatorUtil::parse_sampler_wave(table, index, p_mml, HashMap<String, Variant>(SiOPMRefTable::get_instance()->sound_reference));
 }
 
 bool SiMMLSequencer::_try_set_pcm_wave(int p_index, String p_mml) {
@@ -651,7 +651,7 @@ bool SiMMLSequencer::_try_set_pcm_wave(int p_index, String p_mml) {
 		return false;
 	}
 
-	return TranslatorUtil::parse_pcm_wave(table, p_mml, SiOPMRefTable::get_instance()->sound_reference);
+	return TranslatorUtil::parse_pcm_wave(table, p_mml, HashMap<String, Variant>(SiOPMRefTable::get_instance()->sound_reference));
 }
 
 bool SiMMLSequencer::_try_set_pcm_voice(int p_index, String p_mml, String p_postfix) {
@@ -900,7 +900,7 @@ MMLSequence *SiMMLSequencer::_parse_system_command_after(MMLSequenceGroup *p_seq
 
 #define GET_EV_PARAMS(m_count)                                           \
 	Vector<int> ev_params;                                               \
-	ev_params.resize_zeroed(MAX_PARAM_COUNT);                            \
+	ev_params.resize_initialized(MAX_PARAM_COUNT);                            \
 	MMLEvent *next_event = p_event->get_parameters(&ev_params, m_count);
 
 #define BIND_EV_PARAM(m_var, m_index, m_default)                                    \
@@ -1811,7 +1811,7 @@ SiMMLSequencer::SiMMLSequencer(SiOPMSoundChip *p_chip) :
 	_sound_chip = p_chip;
 	_connector = memnew(MMLExecutorConnector);
 
-	_macro_strings.resize_zeroed(MACRO_SIZE);
+	_macro_strings.resize_initialized(MACRO_SIZE);
 
 	_register_event_listeners();
 	_reset_initial_operator_params();

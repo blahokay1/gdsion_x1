@@ -91,7 +91,7 @@ public:
 
 	int get_event_length();
 	bool has_repeat_all();
-	List<Callable> get_callbacks_for_internal_call() const { return _callbacks_for_internal_call; }
+	List<Callable> get_callbacks_for_internal_call() const { return List<Callable>(_callbacks_for_internal_call); }
 
 	// MML string.
 

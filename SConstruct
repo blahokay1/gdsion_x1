@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 import glob
 
-env = SConscript("godot-cpp/SConstruct")
+env = SConscript("godot-cpp/SConstruct", {"api_version": "4.8"})
 
 # For reference:
 # - CCFLAGS are compilation flags shared between C and C++

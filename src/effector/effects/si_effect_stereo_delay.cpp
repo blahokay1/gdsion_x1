@@ -74,8 +74,8 @@ void SiEffectStereoDelay::_bind_methods() {
 
 SiEffectStereoDelay::SiEffectStereoDelay(double p_delay_time, double p_feedback, bool p_cross, double p_wet) :
 		SiEffectBase() {
-	_delay_buffer_left.resize_zeroed(1 << DELAY_BUFFER_BITS);
-	_delay_buffer_right.resize_zeroed(1 << DELAY_BUFFER_BITS);
+	_delay_buffer_left.resize_initialized(1 << DELAY_BUFFER_BITS);
+	_delay_buffer_right.resize_initialized(1 << DELAY_BUFFER_BITS);
 
 	set_params(p_delay_time, p_feedback, p_cross, p_wet);
 }

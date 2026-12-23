@@ -86,11 +86,11 @@ SiOPMSoundChip::SiOPMSoundChip() {
 
 	output_stream = memnew(SiOPMStream);
 
-	stream_slot.resize_zeroed(STREAM_SEND_SIZE);
+	stream_slot.resize_initialized(STREAM_SEND_SIZE);
 	stream_slot.fill(nullptr);
 
 	zero_buffer = memnew(SinglyLinkedList<int>(1, 0, true));
-	_pipe_buffers.resize_zeroed(PIPE_SIZE);
+	_pipe_buffers.resize_initialized(PIPE_SIZE);
 
 	SiOPMChannelManager::initialize(this);
 }

@@ -133,7 +133,7 @@ void SiMMLRefTable::_fill_tss_log_table(String (&r_table)[256], int p_start, int
 template <size_t S>
 Vector<Ref<SiMMLVoice>> SiMMLRefTable::_setup_ym2413_default_voices(uint32_t (&p_register_map)[S]) {
 	Vector<Ref<SiMMLVoice>> voices;
-	voices.resize_zeroed(S >> 1);
+	voices.resize_initialized(S >> 1);
 
 	for (int i = 0, j = 0; i < voices.size(); i++, j += 2) {
 		Ref<SiMMLVoice> voice;
@@ -345,9 +345,9 @@ SiMMLRefTable::SiMMLRefTable() {
 
 	// Master tables.
 	{
-		_master_envelopes.resize_zeroed(ENVELOPE_TABLE_MAX);
+		_master_envelopes.resize_initialized(ENVELOPE_TABLE_MAX);
 		_master_envelopes.fill(nullptr);
-		_master_voices.resize_zeroed(VOICE_MAX);
+		_master_voices.resize_initialized(VOICE_MAX);
 		_master_voices.fill(nullptr);
 	}
 

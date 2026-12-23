@@ -146,8 +146,8 @@ SiMMLChannelSettings::SiMMLChannelSettings(int p_module_type, int p_pg_type, int
 	_table = SiOPMRefTable::get_instance();
 	_type = p_module_type;
 
-	_pg_type_list.resize_zeroed(p_length);
-	_pt_type_list.resize_zeroed(p_length);
+	_pg_type_list.resize_initialized(p_length);
+	_pt_type_list.resize_initialized(p_length);
 
 	int idx = p_pg_type;
 	for (int i = 0; i < p_length; i++) {
@@ -156,7 +156,7 @@ SiMMLChannelSettings::SiMMLChannelSettings(int p_module_type, int p_pg_type, int
 		idx += p_step;
 	}
 
-	_voice_index_table.resize_zeroed(p_channel_count);
+	_voice_index_table.resize_initialized(p_channel_count);
 	for (int i = 0; i < p_channel_count; i++) {
 		_voice_index_table.write[i] = i;
 	}

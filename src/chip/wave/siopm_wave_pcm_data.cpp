@@ -171,7 +171,7 @@ void SiOPMWavePCMData::loop_tail_samples(int p_sample_count, int p_tail_margin, 
 		double delta_sin = 1.5707963267948965 / max_idx;
 
 		if (_sin_table.size() != max_idx) {
-			_sin_table.resize_zeroed(max_idx);
+			_sin_table.resize_initialized(max_idx);
 
 			double sin_value = 0;
 			for (int i = 0; i < max_idx; i++) {

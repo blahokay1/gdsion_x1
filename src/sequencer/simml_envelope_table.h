@@ -7,6 +7,7 @@
 #ifndef SIMML_ENVELOPE_TABLE_H
 #define SIMML_ENVELOPE_TABLE_H
 
+#include <godot_cpp/classes/ref.hpp>
 #include <godot_cpp/classes/ref_counted.hpp>
 #include <godot_cpp/templates/vector.hpp>
 #include <godot_cpp/variant/string.hpp>

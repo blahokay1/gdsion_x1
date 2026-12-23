@@ -30,7 +30,7 @@ void SiEffectStereoChorus::set_params(double p_delay_time, double p_feedback, do
 	if ((table_size * p_frequency) > 11025) {
 		table_size = 11025 / p_frequency;
 	}
-	_phase_table.resize_zeroed(table_size);
+	_phase_table.resize_initialized(table_size);
 
 	if (_lfo_phase >= _phase_table.size()) {
 		_lfo_phase = 0;
@@ -133,8 +133,8 @@ void SiEffectStereoChorus::_bind_methods() {
 
 SiEffectStereoChorus::SiEffectStereoChorus(double p_delay_time, double p_feedback, double p_frequency, double p_depth, double p_wet, bool p_invert_phase) :
 		SiEffectBase() {
-	_delay_buffer_left.resize_zeroed(1 << DELAY_BUFFER_BITS);
-	_delay_buffer_right.resize_zeroed(1 << DELAY_BUFFER_BITS);
+	_delay_buffer_left.resize_initialized(1 << DELAY_BUFFER_BITS);
+	_delay_buffer_right.resize_initialized(1 << DELAY_BUFFER_BITS);
 
 	set_params(p_delay_time, p_feedback, p_frequency, p_depth, p_wet, p_invert_phase);
 }

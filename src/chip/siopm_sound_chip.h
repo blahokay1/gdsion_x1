@@ -7,6 +7,7 @@
 #ifndef SIOPM_SOUND_CHIP_H
 #define SIOPM_SOUND_CHIP_H
 
+#include <godot_cpp/classes/ref.hpp>
 #include <godot_cpp/core/object.hpp>
 #include <godot_cpp/templates/list.hpp>
 #include <godot_cpp/templates/vector.hpp>

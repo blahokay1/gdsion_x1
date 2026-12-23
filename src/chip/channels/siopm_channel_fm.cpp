@@ -1526,7 +1526,7 @@ SiOPMChannelFM::SiOPMChannelFM(SiOPMSoundChip *p_chip) : SiOPMChannelBase(p_chip
 	};
 
 	_operator_count = 1;
-	_operators.resize_zeroed(4);
+	_operators.resize_initialized(4);
 	_operators.write[0] = _alloc_operator();
 	_active_operator = _operators[0];
 

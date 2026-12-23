@@ -63,7 +63,7 @@ Ref<SiOPMWaveTable> SiMMLData::set_wave_table(int p_index, Vector<double> *p_dat
 	int index = p_index & (SiOPMRefTable::WAVE_TABLE_MAX - 1);
 
 	Vector<int> log_table;
-	log_table.resize_zeroed(p_data->size());
+	log_table.resize_initialized(p_data->size());
 	for (int i = 0; i < p_data->size(); i++) {
 		log_table.write[i] = SiOPMRefTable::calculate_log_table_index((*p_data)[i]);
 	}
@@ -147,12 +147,12 @@ void SiMMLData::clear() {
 }
 
 SiMMLData::SiMMLData() {
-	_envelope_tables.resize_zeroed(SiMMLRefTable::ENVELOPE_TABLE_MAX);
-	_wave_tables.resize_zeroed(SiOPMRefTable::WAVE_TABLE_MAX);
-	_sampler_tables.resize_zeroed(SiOPMRefTable::SAMPLER_TABLE_MAX);
+	_envelope_tables.resize_initialized(SiMMLRefTable::ENVELOPE_TABLE_MAX);
+	_wave_tables.resize_initialized(SiOPMRefTable::WAVE_TABLE_MAX);
+	_sampler_tables.resize_initialized(SiOPMRefTable::SAMPLER_TABLE_MAX);
 
-	_fm_voices.resize_zeroed(SiMMLRefTable::VOICE_MAX);
-	_pcm_voices.resize_zeroed(SiOPMRefTable::PCM_DATA_MAX);
+	_fm_voices.resize_initialized(SiMMLRefTable::VOICE_MAX);
+	_pcm_voices.resize_initialized(SiOPMRefTable::PCM_DATA_MAX);
 
 	for (int i = 0; i < SiOPMRefTable::SAMPLER_TABLE_MAX; i++) {
 		_sampler_tables.write[i] = Ref<SiOPMWaveSamplerTable>(memnew(SiOPMWaveSamplerTable));

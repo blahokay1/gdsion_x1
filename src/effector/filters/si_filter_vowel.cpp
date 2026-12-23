@@ -259,7 +259,7 @@ SiFilterVowel::SiFilterVowel() :
 		SiEffectBase() {
 	Formant::initialize();
 
-	_formants.resize_zeroed(FORMANT_COUNT);
+	_formants.resize_initialized(FORMANT_COUNT);
 	for (int i = 0; i < _formants.size(); i++) {
 		Formant formant;
 		_formants.write[i] = formant;

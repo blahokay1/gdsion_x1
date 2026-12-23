@@ -70,9 +70,9 @@ int SiEffectStream::prepare_process() {
 		return 0;
 	}
 
-	_stream->set_channel_count(_chain[0]->prepare_process());
+	_stream->set_channel_count(_chain.get(0)->prepare_process());
 	for (int i = 1; i < _chain.size(); i++) {
-		_chain[i]->prepare_process();
+		_chain.get(i)->prepare_process();
 	}
 
 	return _stream->get_channel_count();
@@ -83,7 +83,7 @@ int SiEffectStream::process(int p_start_idx, int p_length, bool p_write_in_strea
 	int channel_count = _stream->get_channel_count();
 
 	for (int i = 0; i < _chain.size(); i++) {
-		channel_count = _chain[i]->process(channel_count, buffer, p_start_idx, p_length);
+		channel_count = _chain.get(i)->process(channel_count, buffer, p_start_idx, p_length);
 	}
 
 	if (p_write_in_stream) {
@@ -158,7 +158,7 @@ void SiEffectStream::parse_mml(int p_slot, String p_mml, String p_postfix) {
 	String command;
 	int argc = 0;
 	Vector<double> args;
-	args.resize_zeroed(max_argc);
+	args.resize_initialized(max_argc);
 
 #define CLEAR_ARGS()                      \
 	command = "";                         \
@@ -267,6 +267,6 @@ SiEffectStream::SiEffectStream(SiOPMSoundChip *p_chip, SiOPMStream *p_stream) {
 		_stream = memnew(SiOPMStream);
 	}
 
-	_volumes.resize_zeroed(SiOPMSoundChip::STREAM_SEND_SIZE);
-	_output_streams.resize_zeroed(SiOPMSoundChip::STREAM_SEND_SIZE);
+	_volumes.resize_initialized(SiOPMSoundChip::STREAM_SEND_SIZE);
+	_output_streams.resize_initialized(SiOPMSoundChip::STREAM_SEND_SIZE);
 }

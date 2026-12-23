@@ -112,9 +112,9 @@ void SiOPMWavePCMTable::clear() {
 
 SiOPMWavePCMTable::SiOPMWavePCMTable() :
 		SiOPMWaveBase(SiONModuleType::MODULE_PCM) {
-	_note_data_map.resize_zeroed(SiOPMRefTable::NOTE_TABLE_SIZE);
-	_note_volume_map.resize_zeroed(SiOPMRefTable::NOTE_TABLE_SIZE);
-	_note_pan_map.resize_zeroed(SiOPMRefTable::NOTE_TABLE_SIZE);
+	_note_data_map.resize_initialized(SiOPMRefTable::NOTE_TABLE_SIZE);
+	_note_volume_map.resize_initialized(SiOPMRefTable::NOTE_TABLE_SIZE);
+	_note_pan_map.resize_initialized(SiOPMRefTable::NOTE_TABLE_SIZE);
 
 	clear();
 }

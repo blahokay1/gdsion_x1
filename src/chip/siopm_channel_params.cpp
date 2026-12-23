@@ -18,7 +18,7 @@ using namespace godot;
 Ref<SiOPMOperatorParams> SiOPMChannelParams::get_operator_params(int p_index) {
 	ERR_FAIL_INDEX_V(p_index, operator_count, nullptr);
 
-	return operator_params[p_index];
+	return operator_params.get(p_index);
 }
 
 void SiOPMChannelParams::set_operator_count(int p_value) {
@@ -68,9 +68,9 @@ void SiOPMChannelParams::set_by_opm_register(int p_channel, int p_address, int p
 		switch (p_address) {
 			case 15: { // NOIZE:7 FREQ:4-0 for channel#7
 				if (p_channel == 7 && (p_data & 128)) {
-					operator_params[3]->pulse_generator_type = SiONPulseGeneratorType::PULSE_NOISE_PULSE;
-					operator_params[3]->pitch_table_type = SiONPitchTableType::PITCH_TABLE_OPM_NOISE;
-					operator_params[3]->fixed_pitch = ((p_data & 31) << 6) + 2048;
+					operator_params.get(3)->pulse_generator_type = SiONPulseGeneratorType::PULSE_NOISE_PULSE;
+					operator_params.get(3)->pitch_table_type = SiONPitchTableType::PITCH_TABLE_OPM_NOISE;
+					operator_params.get(3)->fixed_pitch = ((p_data & 31) << 6) + 2048;
 				}
 			} break;
 
@@ -109,7 +109,7 @@ void SiOPMChannelParams::set_by_opm_register(int p_channel, int p_address, int p
 		} else { // Operator parameter
 			int ops[4] = { 3, 1, 2, 0 };
 			int op_index = ops[(p_address >> 3) & 3];
-			Ref<SiOPMOperatorParams> op_params = operator_params[op_index];
+			Ref<SiOPMOperatorParams> op_params = operator_params.get(op_index);
 
 			switch ((p_address - 0x40) >> 5) {
 				case 0: { // DT1:6-4 MUL:3-0
@@ -174,7 +174,7 @@ void SiOPMChannelParams::initialize() {
 	filter_release_offset = 128;
 
 	for (int i = 0; i < MAX_OPERATORS; i++) {
-		operator_params[i]->initialize();
+		operator_params.get(i)->initialize();
 	}
 
 	init_sequence->clear();
@@ -212,7 +212,7 @@ void SiOPMChannelParams::copy_from(const Ref<SiOPMChannelParams> &p_params) {
 	filter_release_offset = p_params->filter_release_offset;
 
 	for (int i = 0; i < MAX_OPERATORS; i++) {
-		operator_params[i]->copy_from(p_params->operator_params[i]);
+		operator_params.get(i)->copy_from(p_params->operator_params.get(i));
 	}
 
 	init_sequence->clear();
@@ -334,7 +334,7 @@ void SiOPMChannelParams::_bind_methods() {
 SiOPMChannelParams::SiOPMChannelParams() {
 	init_sequence = memnew(MMLSequence);
 	master_volumes.clear();
-	master_volumes.resize_zeroed(SiOPMSoundChip::STREAM_SEND_SIZE);
+	master_volumes.resize_initialized(SiOPMSoundChip::STREAM_SEND_SIZE);
 
 	operator_params.clear();
 	for (int i = 0; i < MAX_OPERATORS; i++) {

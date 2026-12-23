@@ -214,7 +214,7 @@ MMLEvent *MMLSequencer::_default_on_internal_call(MMLEvent *p_event) {
 
 	MMLEvent *next = nullptr;
 	if (callback_idx >= 0 && callback_idx < callbacks.size()) {
-		Callable cb = callbacks[callback_idx];
+		Callable cb = callbacks.get(callback_idx);
 		if (cb.is_valid()) {
 			next = Object::cast_to<MMLEvent>(cb.call(p_event->get_length()));
 		}
@@ -373,7 +373,7 @@ bool MMLSequencer::prepare_compile(const Ref<MMLData> &p_data, String p_mml) {
 
 	mml_data->clear();
 
-	MMLParser::get_instance()->set_user_defined_event_map(_user_defined_event_map);
+	MMLParser::get_instance()->set_user_defined_event_map(HashMap<String, int>(_user_defined_event_map));
 	MMLParser::get_instance()->set_global_event_flags(_event_global_flags);
 
 	String mml_string = _on_before_compile(p_mml);
@@ -579,8 +579,8 @@ void MMLSequencer::_bind_methods() {
 MMLSequencer::MMLSequencer() {
 	_parser_settings = memnew(MMLParserSettings);
 
-	_event_handlers.resize_zeroed(MMLEvent::COMMAND_MAX);
-	_event_global_flags.resize_zeroed(MMLEvent::COMMAND_MAX);
+	_event_handlers.resize_initialized(MMLEvent::COMMAND_MAX);
+	_event_global_flags.resize_initialized(MMLEvent::COMMAND_MAX);
 
 	for (int i = 0; i < MMLEvent::COMMAND_MAX; i++) {
 		_event_handlers.write[i] = Callable(this, "_no_process");
